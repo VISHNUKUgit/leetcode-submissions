@@ -1,16 +1,19 @@
-class Solution(object):
-    def lengthOfLongestSubstring(self, s):
-        char_map = {}
-        left = 0
-        max_length = 0
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        length = 0
+        subString = []
+        stringLength = len(s)
+        index = 0
+ 
+        while  index < stringLength :
+            if s[index] in subString :
+                idx = subString.index(s[index]) 
+                subString =subString[idx+1:]
+            else : 
+                subString.append(s[index]) 
+                index += 1  
+                length = length if length >= len(subString) else len(subString)
+         
+        return length
 
-        for right, char in enumerate(s):
-            if char in char_map and char_map[char] >= left : 
-                left = char_map[char] + 1
-
-            char_map[char] = right
-
-            max_length = max(max_length , right - left + 1 )
-
-        return max_length
-
+        
