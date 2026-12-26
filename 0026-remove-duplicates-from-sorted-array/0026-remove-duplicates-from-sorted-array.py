@@ -1,17 +1,11 @@
-class Solution(object):
-    def removeDuplicates(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-        for num in nums:
-            copy = nums
-            indices = [index for index, x in enumerate(nums) if x == num ]
-            length =  len(indices)
-            
-            if length > 1:
-                while len(indices) > 1:
-                    ind = indices.pop()
-                    copy.pop(ind)
-            k = len(copy)        
-        return k
+class Solution:
+    def removeDuplicates(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
+
+        k = 1  # write index for next unique element
+        for i in range(1, len(nums)):
+            if nums[i] != nums[k - 1]:
+                nums[k] = nums[i]
+                k += 1
+        return k       
